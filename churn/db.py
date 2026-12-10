@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Connection, Engine, create_engine, text
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SQL_DIR = PROJECT_ROOT / "sql"
@@ -35,6 +35,15 @@ def get_engine() -> Engine:
 def read_sql_file(relative_path: str) -> str:
     """Load a .sql file from the sql/ folder, so queries live in SQL files, not Python strings."""
     return (SQL_DIR / relative_path).read_text(encoding="utf-8")
+
+
+def run_sql_script(conn: Connection, relative_path: str) -> None:
+    """Execute a whole .sql file (many statements) inside the caller's transaction.
+
+    It goes straight to the psycopg driver WITHOUT parameters, so '%' characters
+    (e.g. in LIKE '%x%') are not mistaken for parameter placeholders.
+    """
+    conn.connection.driver_connection.execute(read_sql_file(relative_path))
 
 
 if __name__ == "__main__":
