@@ -1,0 +1,25 @@
+# PostgreSQL 17 for the churn project.
+# Start:   docker compose up -d
+# Stop:    docker compose down          (data is kept in the named volume)
+# Reset:   docker compose down -v       (DELETES the volume = all data)
+# psql:    docker compose exec db psql -U churn -d churn
+
+services:
+  db:
+    image: postgres:17
+    container_name: churn-postgres
+    restart: unless-stopped
+    env_file: .env                     # POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"   # only reachable from this machine
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # named volume -> data survives restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: churn_pgdata
