@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: real credentials live in .env (copy from .env.example)
+.env
+
+# Raw dataset: download it from Kaggle (see README). It is only used once, by the import step.
+data/*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
