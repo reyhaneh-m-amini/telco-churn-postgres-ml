@@ -1,0 +1,5 @@
+Index Scan using customer_documents_pkey on customer_documents  (cost=0.28..8.30 rows=1 width=586) (actual time=0.013..0.014 rows=1 loops=1)
+  Index Cond: ((customer_id)::text = '7590-VHVEG'::text)
+  Buffers: shared hit=3
+Planning Time: 0.042 ms
+Execution Time: 0.025 ms

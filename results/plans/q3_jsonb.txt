@@ -1,0 +1,12 @@
+Sort  (cost=1399.87..1417.48 rows=7043 width=72) (actual time=3.921..3.922 rows=3 loops=1)
+  Sort Key: (((doc -> 'account'::text) ->> 'contract'::text))
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=580
+  ->  HashAggregate  (cost=808.90..949.76 rows=7043 width=72) (actual time=3.901..3.914 rows=3 loops=1)
+        Group Key: ((doc -> 'account'::text) ->> 'contract'::text)
+        Batches: 1  Memory Usage: 217kB
+        Buffers: shared hit=580
+        ->  Seq Scan on customer_documents  (cost=0.00..685.65 rows=7043 width=618) (actual time=0.006..1.931 rows=7043 loops=1)
+              Buffers: shared hit=580
+Planning Time: 0.055 ms
+Execution Time: 3.952 ms

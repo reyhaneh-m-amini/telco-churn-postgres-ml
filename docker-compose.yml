@@ -10,6 +10,8 @@ services:
     container_name: churn-postgres
     restart: unless-stopped
     env_file: .env                     # POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB
+    # pg_stat_statements records per-query execution statistics (used by churn/benchmark.py)
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"   # only reachable from this machine
     volumes:

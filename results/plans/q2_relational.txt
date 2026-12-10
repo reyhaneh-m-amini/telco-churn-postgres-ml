@@ -1,0 +1,28 @@
+Nested Loop  (cost=0.85..27.08 rows=1 width=76) (actual time=0.037..0.041 rows=1 loops=1)
+  Join Filter: (a.payment_method_id = pm.payment_method_id)
+  Rows Removed by Join Filter: 2
+  Buffers: shared hit=11
+  ->  Nested Loop  (cost=0.85..25.99 rows=1 width=58) (actual time=0.033..0.037 rows=1 loops=1)
+        Join Filter: (a.contract_type_id = ct.contract_type_id)
+        Buffers: shared hit=10
+        ->  Nested Loop  (cost=0.85..24.92 rows=1 width=49) (actual time=0.027..0.030 rows=1 loops=1)
+              Buffers: shared hit=9
+              ->  Nested Loop  (cost=0.56..16.61 rows=1 width=41) (actual time=0.020..0.022 rows=1 loops=1)
+                    Buffers: shared hit=6
+                    ->  Index Scan using customers_pkey on customers c  (cost=0.28..8.30 rows=1 width=20) (actual time=0.011..0.011 rows=1 loops=1)
+                          Index Cond: ((customer_id)::text = '7590-VHVEG'::text)
+                          Buffers: shared hit=3
+                    ->  Index Scan using accounts_pkey on accounts a  (cost=0.28..8.30 rows=1 width=32) (actual time=0.006..0.006 rows=1 loops=1)
+                          Index Cond: ((customer_id)::text = '7590-VHVEG'::text)
+                          Buffers: shared hit=3
+              ->  Index Scan using services_pkey on services s  (cost=0.28..8.30 rows=1 width=19) (actual time=0.005..0.007 rows=1 loops=1)
+                    Index Cond: ((customer_id)::text = '7590-VHVEG'::text)
+                    Buffers: shared hit=3
+        ->  Seq Scan on contract_types ct  (cost=0.00..1.03 rows=3 width=13) (actual time=0.005..0.005 rows=1 loops=1)
+              Buffers: shared hit=1
+  ->  Seq Scan on payment_methods pm  (cost=0.00..1.04 rows=4 width=22) (actual time=0.002..0.002 rows=3 loops=1)
+        Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.439 ms
+Execution Time: 0.075 ms

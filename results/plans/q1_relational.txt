@@ -1,0 +1,42 @@
+Sort  (cost=1376.44..1394.05 rows=7043 width=126) (actual time=35.440..35.986 rows=7043 loops=1)
+  Sort Key: c.customer_id
+  Sort Method: quicksort  Memory: 1227kB
+  Buffers: shared hit=155
+  ->  Hash Join  (cost=413.09..926.32 rows=7043 width=126) (actual time=5.401..19.948 rows=7043 loops=1)
+        Hash Cond: (a.payment_method_id = pm.payment_method_id)
+        Buffers: shared hit=155
+        ->  Hash Join  (cost=412.00..623.04 rows=7043 width=65) (actual time=5.366..13.811 rows=7043 loops=1)
+              Hash Cond: (a.contract_type_id = ct.contract_type_id)
+              Buffers: shared hit=154
+              ->  Hash Join  (cost=410.94..577.36 rows=7043 width=56) (actual time=5.355..12.079 rows=7043 loops=1)
+                    Hash Cond: ((a.customer_id)::text = (s.customer_id)::text)
+                    Buffers: shared hit=153
+                    ->  Hash Join  (cost=203.47..351.40 rows=7043 width=52) (actual time=1.583..5.423 rows=7043 loops=1)
+                          Hash Cond: ((a.customer_id)::text = (c.customer_id)::text)
+                          Buffers: shared hit=104
+                          ->  Seq Scan on accounts a  (cost=0.00..129.43 rows=7043 width=32) (actual time=0.005..0.614 rows=7043 loops=1)
+                                Buffers: shared hit=59
+                          ->  Hash  (cost=115.43..115.43 rows=7043 width=20) (actual time=1.558..1.559 rows=7043 loops=1)
+                                Buckets: 8192  Batches: 1  Memory Usage: 429kB
+                                Buffers: shared hit=45
+                                ->  Seq Scan on customers c  (cost=0.00..115.43 rows=7043 width=20) (actual time=0.006..0.592 rows=7043 loops=1)
+                                      Buffers: shared hit=45
+                    ->  Hash  (cost=119.43..119.43 rows=7043 width=26) (actual time=3.751..3.752 rows=7043 loops=1)
+                          Buckets: 8192  Batches: 1  Memory Usage: 473kB
+                          Buffers: shared hit=49
+                          ->  Seq Scan on services s  (cost=0.00..119.43 rows=7043 width=26) (actual time=0.005..1.202 rows=7043 loops=1)
+                                Buffers: shared hit=49
+              ->  Hash  (cost=1.03..1.03 rows=3 width=13) (actual time=0.007..0.007 rows=3 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on contract_types ct  (cost=0.00..1.03 rows=3 width=13) (actual time=0.004..0.005 rows=3 loops=1)
+                          Buffers: shared hit=1
+        ->  Hash  (cost=1.04..1.04 rows=4 width=22) (actual time=0.015..0.016 rows=4 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              Buffers: shared hit=1
+              ->  Seq Scan on payment_methods pm  (cost=0.00..1.04 rows=4 width=22) (actual time=0.009..0.011 rows=4 loops=1)
+                    Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=44
+Planning Time: 1.051 ms
+Execution Time: 36.432 ms

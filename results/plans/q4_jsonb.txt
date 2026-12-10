@@ -1,0 +1,15 @@
+Sort  (cost=721.07..723.74 rows=1067 width=44) (actual time=4.847..4.921 rows=1138 loops=1)
+  Sort Key: customer_id
+  Sort Method: quicksort  Memory: 93kB
+  Buffers: shared hit=536
+  ->  Bitmap Heap Scan on customer_documents  (cost=44.52..667.40 rows=1067 width=44) (actual time=0.780..3.118 rows=1138 loops=1)
+        Recheck Cond: (doc @> '{"account": {"contract": "Month-to-month", "payment_method": "Electronic check"}, "services": {"tech_support": false, "internet_service": "Fiber optic"}}'::jsonb)
+        Heap Blocks: exact=523
+        Buffers: shared hit=536
+        ->  Bitmap Index Scan on idx_customer_documents_doc  (cost=0.00..44.25 rows=1067 width=0) (actual time=0.670..0.671 rows=1138 loops=1)
+              Index Cond: (doc @> '{"account": {"contract": "Month-to-month", "payment_method": "Electronic check"}, "services": {"tech_support": false, "internet_service": "Fiber optic"}}'::jsonb)
+              Buffers: shared hit=13
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.221 ms
+Execution Time: 5.009 ms

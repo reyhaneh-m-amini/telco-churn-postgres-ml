@@ -1,0 +1,6 @@
+Seq Scan on customer_documents  (cost=0.00..685.64 rows=35 width=586) (actual time=0.010..1.531 rows=1 loops=1)
+  Filter: ((doc ->> 'customer_id'::text) = '7590-VHVEG'::text)
+  Rows Removed by Filter: 7042
+  Buffers: shared hit=580
+Planning Time: 0.043 ms
+Execution Time: 1.543 ms

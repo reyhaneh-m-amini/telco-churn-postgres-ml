@@ -1,0 +1,8 @@
+Sort  (cost=2509.15..2526.75 rows=7043 width=211) (actual time=47.460..47.916 rows=7043 loops=1)
+  Sort Key: customer_id
+  Sort Method: quicksort  Memory: 1227kB
+  Buffers: shared hit=580
+  ->  Seq Scan on customer_documents  (cost=0.00..2059.03 rows=7043 width=211) (actual time=0.032..33.124 rows=7043 loops=1)
+        Buffers: shared hit=580
+Planning Time: 0.133 ms
+Execution Time: 48.266 ms
