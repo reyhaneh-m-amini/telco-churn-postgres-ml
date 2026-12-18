@@ -1,0 +1,15 @@
+%% Architecture diagram (Mermaid source). GitHub renders this block natively.
+flowchart LR
+    CSV[(Kaggle CSV<br/>read once)] -->|1 import_csv.py: COPY to staging, SQL transform| PG
+    subgraph Docker["Docker container: postgres:17"]
+        PG[(Relational schema 3NF<br/>customers, accounts, services,<br/>contract_types, payment_methods)]
+        RES[(model_runs + predictions)]
+        DOC[(customer_documents JSONB<br/>GIN index)]
+        PG --> DOC
+    end
+    PG -->|3 SELECT training_features.sql| PY[Python 3.14<br/>pandas + scikit-learn<br/>LogReg / RF / kNN]
+    PY -->|4 INSERT metrics and predictions| RES
+    RES -->|5 SELECT results| ST[Streamlit dashboard :8501]
+    PG --> ST
+    ST --> U((Browser))
+    PY -.->|benchmark.py| DOC

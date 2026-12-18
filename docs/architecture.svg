@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">Telco Churn: PostgreSQL + Machine Learning (single machine)</text>
+
+  <!-- Docker boundary -->
+  <rect x="330" y="60" width="300" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="6 4"/>
+  <text x="480" y="82" text-anchor="middle" fill="#1d4ed8" font-weight="bold">Docker container (postgres:17)</text>
+
+  <!-- PostgreSQL contents -->
+  <rect x="350" y="98" width="260" height="92" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="120" text-anchor="middle" font-weight="bold">Relational schema (3NF)</text>
+  <text x="480" y="140" text-anchor="middle">customers · accounts · services</text>
+  <text x="480" y="158" text-anchor="middle">contract_types · payment_methods</text>
+  <text x="480" y="176" text-anchor="middle" fill="#6b7280">CHECK + FK constraints, B-tree indexes</text>
+
+  <rect x="350" y="206" width="260" height="76" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="228" text-anchor="middle" font-weight="bold">ML result tables</text>
+  <text x="480" y="248" text-anchor="middle">model_runs (metrics, params JSONB)</text>
+  <text x="480" y="266" text-anchor="middle">predictions (run_id, customer_id, prob.)</text>
+
+  <rect x="350" y="298" width="260" height="76" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="320" text-anchor="middle" font-weight="bold">Document table</text>
+  <text x="480" y="340" text-anchor="middle">customer_documents (JSONB)</text>
+  <text x="480" y="358" text-anchor="middle" fill="#6b7280">GIN index (jsonb_path_ops)</text>
+
+  <rect x="350" y="390" width="260" height="56" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="412" text-anchor="middle" font-weight="bold">pg_stat_statements</text>
+  <text x="480" y="430" text-anchor="middle" fill="#6b7280">server-side query timing</text>
+
+  <!-- CSV -->
+  <rect x="30" y="110" width="200" height="64" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="130" y="134" text-anchor="middle" font-weight="bold">Kaggle CSV</text>
+  <text x="130" y="154" text-anchor="middle" fill="#6b7280">read once (import_csv.py)</text>
+
+  <!-- Python -->
+  <rect x="30" y="220" width="200" height="120" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="130" y="244" text-anchor="middle" font-weight="bold">Python 3.14 scripts</text>
+  <text x="130" y="264" text-anchor="middle">SQLAlchemy + psycopg 3</text>
+  <text x="130" y="282" text-anchor="middle">pandas preprocessing</text>
+  <text x="130" y="300" text-anchor="middle">scikit-learn: LogReg,</text>
+  <text x="130" y="318" text-anchor="middle">Random Forest, kNN</text>
+
+  <!-- Streamlit -->
+  <rect x="730" y="220" width="200" height="120" rx="8" fill="#fce7f3" stroke="#db2777"/>
+  <text x="830" y="244" text-anchor="middle" font-weight="bold">Streamlit dashboard</text>
+  <text x="830" y="264" text-anchor="middle">metrics, confusion matrix,</text>
+  <text x="830" y="282" text-anchor="middle">at-risk customers</text>
+  <text x="830" y="300" text-anchor="middle" fill="#6b7280">SQL only, no CSV</text>
+
+  <!-- User -->
+  <rect x="730" y="400" width="200" height="50" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="830" y="430" text-anchor="middle" font-weight="bold">Browser (user)</text>
+
+  <!-- arrows -->
+  <line x1="130" y1="174" x2="130" y2="218" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="232" y1="250" x2="348" y2="150" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="348" y1="190" x2="232" y2="286" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="232" y1="322" x2="348" y2="250" stroke="#16a34a" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="612" y1="250" x2="728" y2="270" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+
+  <line x1="830" y1="342" x2="830" y2="398" stroke="#374151" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="840" y="374" fill="#374151">HTTP :8501</text>
+
+  <circle cx="130" cy="196" r="10" fill="#374151"/><text x="130" y="200" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+  <circle cx="262" cy="205" r="10" fill="#374151"/><text x="262" y="209" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+  <circle cx="318" cy="238" r="10" fill="#374151"/><text x="318" y="242" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+  <circle cx="290" cy="288" r="10" fill="#16a34a"/><text x="290" y="292" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+  <circle cx="670" cy="262" r="10" fill="#374151"/><text x="670" y="266" text-anchor="middle" fill="#fff" font-weight="bold">5</text>
+  <text x="30" y="468" fill="#374151">1 load CSV once  ·  2 COPY into staging + SQL transform  ·  3 SELECT training features  ·  4 INSERT metrics and predictions  ·  5 SELECT results for the dashboard</text>
+  <text x="480" y="496" text-anchor="middle" fill="#6b7280">Protocol: PostgreSQL wire protocol over TCP 127.0.0.1:5432 (bound to localhost only). Single machine, no cache layer.</text>
+</svg>
