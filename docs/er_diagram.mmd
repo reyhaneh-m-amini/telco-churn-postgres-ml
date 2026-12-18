@@ -1,0 +1,64 @@
+%% Entity-relationship diagram of the relational schema (sql/01_schema.sql).
+erDiagram
+    customers ||--|| accounts : "1:1"
+    customers ||--|| services : "1:1"
+    contract_types ||--o{ accounts : "has"
+    payment_methods ||--o{ accounts : "has"
+    model_runs ||--o{ predictions : "produces"
+    customers ||--o{ predictions : "scored in"
+
+    customers {
+        varchar10 customer_id PK
+        text gender
+        boolean senior_citizen
+        boolean partner
+        boolean dependents
+        boolean churn "target label"
+    }
+    accounts {
+        varchar10 customer_id PK, FK
+        int tenure_months
+        smallint contract_type_id FK
+        smallint payment_method_id FK
+        boolean paperless_billing
+        numeric monthly_charges
+        numeric total_charges "NULL = not billed yet"
+    }
+    services {
+        varchar10 customer_id PK, FK
+        boolean phone_service
+        boolean multiple_lines "NULL if no phone"
+        text internet_service
+        boolean online_security "NULL if no internet"
+        boolean online_backup
+        boolean device_protection
+        boolean tech_support
+        boolean streaming_tv
+        boolean streaming_movies
+    }
+    contract_types {
+        smallint contract_type_id PK
+        text name UK
+    }
+    payment_methods {
+        smallint payment_method_id PK
+        text name UK
+        boolean is_automatic
+    }
+    model_runs {
+        bigint run_id PK
+        text model_name
+        timestamptz created_at
+        jsonb params
+        numeric accuracy
+        numeric precision
+        numeric recall
+        numeric f1
+        numeric roc_auc
+    }
+    predictions {
+        bigint run_id PK, FK
+        varchar10 customer_id PK, FK
+        boolean predicted_churn
+        numeric churn_probability
+    }
