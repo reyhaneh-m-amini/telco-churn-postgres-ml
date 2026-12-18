@@ -2,9 +2,9 @@
 
 **Course:** Database Management Systems
 **Project:** Database and Machine Learning Integration
-**Name:** `<YOUR NAME>`
-**Student number:** `<YOUR STUDENT NUMBER>`
-**Repository:** `<GITHUB LINK>`
+**Name:** Reyhaneh Mobasher Amini
+**Student number:** 240408935
+**Repository:** https://github.com/reyhaneh-m-amini/telco-churn-postgres-ml
 
 ---
 
